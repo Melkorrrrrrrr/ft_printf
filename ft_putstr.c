@@ -3,23 +3,23 @@
 /*                                                        :::      ::::::::   */
 /*   ft_putstr.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ichahid <ichahid@student.42.fr>            +#+  +:+       +#+        */
+/*   By: netfloox <netfloox@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/19 13:20:28 by ichahid           #+#    #+#             */
-/*   Updated: 2023/12/19 13:31:15 by ichahid          ###   ########.fr       */
+/*   Updated: 2024/01/09 15:32:18 by netfloox         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-int	ft_putstr(char	*s)
+int	ft_putstr(char	*str)
 {
 	int	i;
 
 	i = 0;
-	if (!s)
+	if (!str)
 		return (write(1, "(null)", 6));
-	while (s[i])
+	while (str[i])
 		i++;
-	return (write(1, s, i));
+	return (write(1, str, i));
 }

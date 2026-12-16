@@ -3,24 +3,24 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printf.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: ichahid <ichahid@student.42.fr>            +#+  +:+       +#+        */
+/*   By: netfloox <netfloox@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/12/20 12:01:27 by ichahid           #+#    #+#             */
-/*   Updated: 2023/12/20 12:01:30 by ichahid          ###   ########.fr       */
+/*   Updated: 2024/02/08 16:39:23 by netfloox         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	ft_case(va_list args, const char frmt)
+static int	ft_format(va_list args, const char frmt)
 {
 	unsigned long	ptr;
 
 	if (frmt == 'c')
 		return (ft_putchar(va_arg(args, int)));
-	else if (frmt == 's')
+ 	else if (frmt == 's')
 		return (ft_putstr(va_arg(args, char *)));
-	if (frmt == 'p')
+	else if (frmt == 'p')
 	{
 		ptr = va_arg(args, unsigned long);
 		if (ptr)
@@ -30,7 +30,7 @@ static int	ft_case(va_list args, const char frmt)
 	else if (frmt == 'd' || frmt == 'i')
 		return (ft_putnbr(va_arg(args, int), 1));
 	else if (frmt == 'u')
-		return (ft_putunbr_base(va_arg(args, unsigned int), "0123456789"));
+		return (ft_putnbr(va_arg(args, unsigned int), 1));
 	else if (frmt == 'x' || frmt == 'X')
 		return (ft_puthexa_u(va_arg(args, unsigned int), frmt));
 	else if (frmt == '%')
@@ -39,7 +39,7 @@ static int	ft_case(va_list args, const char frmt)
 		return (-1);
 }
 
-int	ft_printf(const char *s, ...)
+int	ft_printf(const char *str, ...)
 {
 	va_list	args;
 	int		i;
@@ -47,39 +47,44 @@ int	ft_printf(const char *s, ...)
 
 	i = 0;
 	length = 0;
-	va_start(args, s);
-	while (s[i])
+	va_start(args, str);
+	while (str[i])
 	{
-		if (s[i] == '%' && ft_strchr("cspdiuxX%", s[i + 1]) != 0)
+		if (str[i] == '%' && ft_strchr("cspdiuxX%", str[i + 1]) != 0)
 		{
-			length += ft_case(args, s[i + 1]);
+			length += ft_format(args, str[i + 1]);
 			i++;
 		}
 		else
-			length += ft_putchar(s[i]);
+			length += ft_putchar(str[i]);
 		i++;
 	}
 	va_end(args);
 	return (length);
 }
 
-int	main(void)
+/* int	main(void)
 {
 	int	test;
+	char *str = NULL;
+	int len;
+	int flen;
 
 	test = 42;
 	printf("char =  %c\n", 'i');
 	ft_printf("fchar = %c\n", 'i');
-	printf("string =  %s\n", "gg well play");
-	ft_printf("fstring = %s\n", "gg well play");
+	printf("string =  %s\n", str);
+	ft_printf("fstring = %s\n", str);
+	// printf("string =  %s\n", "gg well play");
+	// ft_printf("fstring = %s\n", "gg well play");
 	printf("pointer:                  %p\n", &test);
 	ft_printf("fpointer:                 %p\n", &test);
-	printf("integer =  %d\n", 4545);
+	/*printf("integer =  %d\n", 4545);
 	ft_printf("finteger = %d\n", 4545);
 	printf("integer =  %i\n", 500001);
 	ft_printf("finteger = %i\n", 500001);
-	printf("unit =  %u\n", 1 << 31);
-	ft_printf("funit = %u\n", 1 << 31);
+	len = printf("unit =  %u\n", (unsigned int)4294967295);
+	flen = ft_printf("funit = %u\n", (unsigned int)4294967295);
 	printf("hex lower:                %x\n", 0xabcf012);
 	ft_printf("fhex lower:               %x\n", 0xabcf012);
 	printf("hex upper:                %X\n", 0xabcf012);
@@ -88,3 +93,4 @@ int	main(void)
 	ft_printf("f%%\n");
 	return (0);
 }
+ */
